@@ -1,0 +1,27 @@
+[Unit]
+Description=NEON//CORE v4 panels and live graphs
+After=tiny-dfr.service
+Requires=tiny-dfr.service
+ConditionPathExists=/var/lib/neon-core-v4/state.json
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 -EB /usr/local/lib/neon-core-v4/runtime.py
+Restart=no
+UMask=0022
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=read-only
+InaccessiblePaths=/home /root
+ReadWritePaths=/etc/tiny-dfr /var/lib/neon-core-v4
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX
+RestrictSUIDSGID=yes
+LockPersonality=yes
+
+[Install]
+WantedBy=multi-user.target
